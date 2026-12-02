@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>lazy 있음</title>
+</head>
+<body>
+  <img src="https://picsum.photos/id/1015/1000/700" alt="겨울 신상품 할인 배너" width="1000" height="700" fetchpriority="high">
+  <img src="https://picsum.photos/id/21/1000/700" alt="가죽 구두" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/26/1000/700" alt="여행용 소품 세트" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/30/1000/700" alt="머그컵" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/36/1000/700" alt="노트북" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/42/1000/700" alt="원목 의자" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/48/1000/700" alt="무선 키보드" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/60/1000/700" alt="사무용 책상" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/63/1000/700" alt="커피 원두" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/96/1000/700" alt="미러리스 카메라" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/119/1000/700" alt="노트북 거치대" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/160/1000/700" alt="스마트폰" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/225/1000/700" alt="허브티 세트" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/250/1000/700" alt="필름 카메라" width="1000" height="700" loading="lazy" decoding="async">
+  <img src="https://picsum.photos/id/292/1000/700" alt="채소 세트" width="1000" height="700" loading="lazy" decoding="async">
+</body>
+</html>

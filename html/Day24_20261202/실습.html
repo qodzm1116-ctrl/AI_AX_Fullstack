@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>강아지 간식 게시판</title>
+</head>
+<body>
+    <h1>🐾 강아지 간식 게시판</h1>
+    <p>우리 강아지가 잘 먹은 간식이나 주의할 간식을 함께 나눠 봐요!</p>
+
+    <hr>
+
+    <h3>우리 강아지 간식 체크리스트 (클릭하면 성분 보기)</h3>
+    <ul>
+        <li>
+            <details>
+                <summary><input type="checkbox"> 고구마 말랭이</summary>
+                <p>주요 성분: 고구마 100%, 식이섬유·베타카로틴 풍부 (당분 함량이 있어 소량 급여 권장)</p>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary><input type="checkbox"> 동결건조 연어 큐브</summary>
+                <p>주요 성분: 연어 100%, 오메가-3 지방산·단백질 풍부 (피부·모질 관리에 도움을 줌)</p>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary><input type="checkbox"> 닭가슴살 스틱</summary>
+                <p>주요 성분: 국내산 닭가슴살 100%, 고단백·저지방 (알레르기 유무 확인 후 급여 권장)</p>
+            </details>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h2>1. 간식 글 쓰기</h2>
+    <form id="postForm">
+        <p>
+            <label>닉네임: <input id="nickname" type="text" placeholder="예: 초코집사" required></label>
+        </p>
+        <p>
+            <label>간식 이름: <input id="snack" type="text" placeholder="예: 고구마 말랭이" required></label>
+        </p>
+        <p>
+            <label>만족도:
+                <select id="rating" required>
+                    <option value="★★★★★">★★★★★ (아주 만족)</option>
+                    <option value="★★★★☆">★★★★☆ (만족)</option>
+                    <option value="★★★☆☆">★★★☆☆ (보통)</option>
+                    <option value="★★☆☆☆">★★☆☆☆ (아쉬움)</option>
+                    <option value="★☆☆☆☆">★☆☆☆☆ (별로)</option>
+                </select>
+            </label>
+        </p>
+        <p>
+            <label>후기 내용:</label><br>
+            <textarea id="review" rows="4" cols="40" placeholder="기호성, 알레르기 여부, 급여 팁 등을 적어 주세요." required></textarea>
+        </p>
+        <button type="submit">글 등록하기</button>
+    </form>
+
+    <hr>
+
+    <h2>2. 간식 게시글 목록</h2>
+    <div id="postList">
+        <h3>🍠 고구마 말랭이 — 초코집사</h3>
+        <p>작성일시: 2026-12-02 10:15 | 만족도: ★★★★★</p>
+        <p>딱딱하지 않고 부드러워서 산책 후 간식으로 주니 정말 잘 먹어요.</p>
+
+        <hr>
+
+        <h3>🐟 동결건조 연어 큐브 — 보리맘</h3>
+        <p>작성일시: 2026-12-02 09:40 | 만족도: ★★★★☆</p>
+        <p>냄새가 진해서 노즈워크용으로 쓰기 좋고, 한 번에 조금씩만 주려고 해요.</p>
+    </div>
+
+    <script>
+        const form = document.getElementById("postForm");
+        const postList = document.getElementById("postList");
+
+        function getFormattedDateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            return `${year}-${month}-${day} ${hours}:${minutes}`;
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const nick = document.getElementById("nickname").value;
+            const snack = document.getElementById("snack").value;
+            const rating = document.getElementById("rating").value;
+            const review = document.getElementById("review").value;
+            const dateTime = getFormattedDateTime();
+
+            const newPost = document.createElement("div");
+            newPost.innerHTML = `
+                <hr>
+                <h3>${snack} — ${nick}</h3>
+                <p>작성일시: ${dateTime} | 만족도: ${rating}</p>
+                <p>${review}</p>
+            `;
+            postList.prepend(newPost);
+
+            form.reset();
+        });
+    </script>
+</body>
+</html>
+
+
